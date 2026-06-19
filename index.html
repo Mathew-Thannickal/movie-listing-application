@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MalluCine | Movie Listing Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="hero">
+    <nav class="navbar">
+      <a href="#top" class="logo" aria-label="MalluCine home">
+        <span class="logo-icon">🎞️</span>
+        <span>Mallu<span>Cine</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="#movies" class="nav-link">Movies</a>
+        <a href="#about" class="nav-link">About</a>
+        <button id="themeBtn" class="theme-btn" type="button">🌙 Dark</button>
+      </div>
+    </nav>
+
+    <section id="top" class="hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow">നമസ്കാരം • Movie Listing Application using API</p>
+        <h1>Discover movies with a Mallu cinema vibe.</h1>
+        <p class="subtitle">
+          Search actual Malayalam movie titles, explore poster-style cards, check basic details, view ratings, and enjoy a Kerala-inspired theatre interface.
+        </p>
+
+        <form id="searchForm" class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by title, genre, or year..."
+            autocomplete="off"
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="hero-tags" aria-label="App highlights">
+          <span>🎬 API Powered</span>
+          <span>🍿 Malayalam Picks</span>
+          <span>⭐ Ratings</span>
+          <span>📱 Responsive</span>
+          <span>🌴 Mallu Theme</span>
+        </div>
+      </div>
+
+      <aside class="featured-ticket" aria-label="Featured platform card">
+        <p class="ticket-label">Today's Theatre Mood</p>
+        <h2>First Day First Show</h2>
+        <p>Malayalam spotlight cards plus extra API movies in one cinematic grid.</p>
+        <div class="ticket-stats">
+          <div>
+            <strong id="ticketMovieCount">--</strong>
+            <span>Movies</span>
+          </div>
+          <div>
+            <strong>Live</strong>
+            <span>API</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </header>
+
+  <main class="container" id="movies">
+    <section class="intro-panel" id="about">
+      <div>
+        <p class="eyebrow dark-eyebrow">MalluCine Platform</p>
+        <h2>A stylish Malayalam-cinema inspired movie browser</h2>
+      </div>
+      <p>
+        Built with only <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>. It shows actual Malayalam movie titles immediately, fetches more movie data from an API, and displays searchable movie cards with poster artwork and details.
+      </p>
+    </section>
+
+    <section class="category-row" aria-label="Movie category filters">
+      <button class="chip active" type="button" data-filter="all">All</button>
+      <button class="chip" type="button" data-filter="malayalam">Malayalam</button>
+      <button class="chip" type="button" data-filter="drama">Drama</button>
+      <button class="chip" type="button" data-filter="comedy">Comedy</button>
+      <button class="chip" type="button" data-filter="action">Action</button>
+      <button class="chip" type="button" data-filter="family">Family</button>
+      <button class="chip" type="button" data-filter="thriller">Thriller</button>
+      <button class="chip" type="button" data-filter="romance">Romance</button>
+      <button class="chip" type="button" data-filter="mystery">Mystery</button>
+      <button class="chip" type="button" data-filter="animation">Animation</button>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <p class="section-kicker">Now showing</p>
+        <h2 id="sectionTitle">Malayalam Spotlight + API Movies</h2>
+        <p id="resultCount">Loading movies...</p>
+      </div>
+      <button id="clearBtn" class="clear-btn" type="button">Show All Movies</button>
+    </section>
+
+    <section id="messageBox" class="message-box hidden"></section>
+    <section id="movieGrid" class="movie-grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="detailsModal" class="details-modal">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close details">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </dialog>
+
+  <footer>
+    <p>🎥 MalluCine | Movie Listing Application using API | Created with HTML, CSS and JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
